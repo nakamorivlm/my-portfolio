@@ -9,17 +9,10 @@
         :root {
             --glass: rgba(255, 255, 255, 0.05);
             --glass-border: rgba(255, 255, 255, 0.15);
-            --accent: #00f2ff;
+            --accent: #00f2ff; /* Основной неоновый цвет */
             --text: #ffffff;
             --bg: #030305;
-        }
-
-        /* СОЛИДНЫЙ КУРСОР */
-        * {
-            cursor: url('https://cur.cursors-4u.net/others/oth-9/oth807.cur'), auto !important;
-        }
-        a, button, .tg-btn {
-            cursor: url('https://cur.cursors-4u.net/others/oth-9/oth811.cur'), pointer !important;
+            --glow-strength: 0 0 25px rgba(0, 242, 255, 0.6);
         }
 
         body {
@@ -32,9 +25,46 @@
             margin: 0;
             line-height: 1.6;
             overflow-x: hidden;
+            cursor: none !important; /* Прячем стандартный курсор */
         }
 
-        /* КНОПКА ЯЗЫКА - APPLE STYLE */
+        /* СОЛИДНЫЙ КАСТОМНЫЙ КУРСОР */
+        #custom-cursor {
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease-out;
+            box-shadow: var(--glow-strength);
+        }
+
+        #cursor-outline {
+            width: 30px;
+            height: 30px;
+            border: 2px solid rgba(0, 242, 255, 0.5);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.15s ease-out, border-color 0.3s ease-out;
+        }
+
+        /* Эффект увеличения курсора на интерактивных элементах */
+        .cursor-hover-active #custom-cursor {
+            transform: scale(2.5);
+            background: white !important; /* Белая точка на интерактивных элементах */
+            mix-blend-mode: difference; /* Смешивание для контраста */
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+        }
+        .cursor-hover-active #cursor-outline {
+            transform: scale(1.5);
+            border-color: white !important;
+        }
+
+        /* КНОПКА ЯЗЫКА */
         .lang-switch {
             position: fixed;
             top: 30px;
@@ -45,6 +75,7 @@
             background: var(--glass);
             border: 1px solid var(--glass-border);
             backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
             color: white;
             padding: 10px 25px;
             border-radius: 20px;
@@ -52,10 +83,17 @@
             font-size: 0.8rem;
             letter-spacing: 2px;
             transition: 0.3s;
+            position: relative; /* Для эффекта свечения */
+            overflow: hidden;
         }
         .lang-btn:hover {
-            background: rgba(255, 255, 255, 0.15);
-            box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+            box-shadow: var(--glow-strength);
+            border-color: var(--accent);
+        }
+        /* Эффект свечения при наведении на все интерактивные */
+        .hover-glow:hover {
+            box-shadow: var(--glow-strength);
+            border-color: var(--accent);
         }
 
         header {
@@ -74,6 +112,10 @@
             letter-spacing: 10px;
             text-transform: uppercase;
             font-weight: 700;
+            transition: text-shadow 0.3s ease; /* Для эффекта свечения */
+        }
+        h1:hover {
+            text-shadow: 0 0 35px var(--accent);
         }
 
         .subtitle {
@@ -99,11 +141,12 @@
             border-radius: 30px;
             padding: 40px;
             margin-bottom: 30px;
-            transition: 0.4s ease-out;
+            transition: 0.4s ease-out, box-shadow 0.3s ease;
         }
         .card:hover {
             border-color: rgba(0, 242, 255, 0.5);
             transform: translateY(-5px);
+            box-shadow: var(--glow-strength); /* Загорание карточки */
         }
 
         h2, h3 {
@@ -111,6 +154,10 @@
             color: var(--accent);
             margin-top: 0;
             letter-spacing: 2px;
+            transition: text-shadow 0.3s ease;
+        }
+        .card:hover h2, .card:hover h3 {
+             text-shadow: 0 0 15px rgba(0, 242, 255, 0.8);
         }
 
         .grid {
@@ -136,10 +183,36 @@
             font-size: 1.2rem;
             transition: 0.4s;
             box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
         }
         .tg-btn:hover {
             transform: scale(1.05);
-            box-shadow: 0 0 40px var(--accent);
+            box-shadow: var(--glow-strength); /* Загорание кнопки Telegram */
+            background: var(--accent); /* Изменение цвета при наведении */
+            color: white;
+            text-shadow: 0 0 10px white;
+        }
+        .tg-btn::before { /* Эффект "пульсации" для кнопки */
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0;
+            animation: tgPulse 2s infinite ease-out;
+            z-index: -1;
+        }
+
+        @keyframes tgPulse {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translate(-50%, -50%) scale(4); opacity: 0; }
         }
 
         .hidden { display: none; }
@@ -157,8 +230,11 @@
 </head>
 <body>
 
+    <div id="custom-cursor"></div>
+    <div id="cursor-outline"></div>
+
     <div class="lang-switch">
-        <button class="lang-btn" onclick="toggleLang()" id="Lbtn">EN</button>
+        <button class="lang-btn hover-glow" onclick="toggleLang()" id="Lbtn">EN</button>
     </div>
 
     <header>
@@ -220,7 +296,7 @@
     <div class="tg-section">
         <h2 class="lang-ru">ГОТОВ К ЗАПУСКУ?</h2>
         <h2 class="lang-en hidden">READY TO START?</h2>
-        <a href="https://t.me/Neural_Bio_X" class="tg-btn">
+        <a href="https://t.me/Neural_Bio_X" class="tg-btn hover-glow">
             <span class="lang-ru">TELEGRAM</span>
             <span class="lang-en hidden">CONTACT ME</span>
         </a>
@@ -232,6 +308,27 @@
     </footer>
 
     <script>
+        const cursor = document.getElementById('custom-cursor');
+        const outline = document.getElementById('cursor-outline');
+        const interactiveElements = document.querySelectorAll('a, button, .card, h1, h2, h3');
+
+        window.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            outline.style.left = (e.clientX - 10) + 'px'; // Центрируем вокруг курсора
+            outline.style.top = (e.clientY - 10) + 'px';
+        });
+
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                document.body.classList.add('cursor-hover-active');
+            });
+            el.addEventListener('mouseleave', () => {
+                document.body.classList.remove('cursor-hover-active');
+            });
+        });
+
         function toggleLang() {
             const ru = document.querySelectorAll('.lang-ru');
             const en = document.querySelectorAll('.lang-en');
