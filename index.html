@@ -3,45 +3,306 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tim Gulamov | Digital Specialist</title>
+    <title>Tim Gulamov | Elite Digital Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Segoe UI', sans-serif; line-height: 1.6; margin: 0; background: #0d1117; color: #c9d1d9; }
-        header { background: #161b22; padding: 50px 20px; text-align: center; border-bottom: 1px solid #30363d; }
-        h1 { color: #58a6ff; margin: 0; }
-        .container { max-width: 800px; margin: auto; padding: 20px; }
-        .card { background: #161b22; border: 1px solid #30363d; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
-        h2 { color: #f0f6fc; border-bottom: 1px solid #30363d; padding-bottom: 10px; }
-        .skills span { background: #238636; color: white; padding: 5px 12px; border-radius: 20px; font-size: 14px; margin-right: 5px; display: inline-block; margin-bottom: 10px;}
-        .btn { background: #21262d; border: 1px solid #f0f6fc; color: #f0f6fc; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; margin-top: 10px; }
-        .btn:hover { background: #30363d; }
+        :root {
+            --bg-color: #0a0a0f;
+            --card-bg: #1a1a2e;
+            --text-color: #e0e0e0;
+            --highlight-color: #8a2be2; /* Electric Violet */
+            --telegram-color: #0088cc;
+            --border-color: #3f3f5a;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.7;
+            margin: 0;
+            background: linear-gradient(135deg, var(--bg-color) 0%, #1e1e2e 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background grid/dots effect for extra tech look */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle, #333 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        header {
+            background: rgba(26, 26, 46, 0.8); /* Semi-transparent */
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--highlight-color);
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--highlight-color);
+            margin: 0;
+            font-size: 3.5em; /* Bigger title */
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px var(--highlight-color), 0 0 25px var(--highlight-color);
+            animation: pulseText 3s infinite alternate; /* Pulsing effect */
+        }
+
+        @keyframes pulseText {
+            from { transform: scale(1); opacity: 1; }
+            to { transform: scale(1.03); opacity: 0.95; }
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #b3b3e6;
+            margin-top: 10px;
+            text-shadow: 0 0 8px rgba(179, 179, 230, 0.5);
+        }
+
+        .skills-header {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2em;
+            color: #d1d1f0;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .skill-tag {
+            background: var(--highlight-color);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: bold;
+            letter-spacing: 0.8px;
+            transition: transform 0.3s ease, background 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-3px) scale(1.05);
+            background: darken(var(--highlight-color), 10%);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            flex: 1 1 calc(50% - 30px); /* Two cards per row on larger screens */
+            min-width: 300px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before { /* Border highlight effect */
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, var(--highlight-color), #00bcd4, var(--highlight-color));
+            z-index: -1;
+            opacity: 0;
+            filter: blur(8px);
+            transition: opacity 0.5s ease;
+        }
+        .card:hover::before { opacity: 0.7; }
+        .card:hover { transform: translateY(-7px) scale(1.02); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7); }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--highlight-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+            font-size: 1.8em;
+        }
+
+        ul { list-style: none; padding-left: 0; }
+        ul li { margin-bottom: 10px; position: relative; padding-left: 20px; }
+        ul li::before {
+            content: '⚡'; /* Lightning bolt icon */
+            color: #00bcd4; /* Cyan */
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .contact-section {
+            text-align: center;
+            margin-top: 50px;
+            padding: 40px;
+            background: var(--card-bg);
+            border: 2px dashed var(--highlight-color);
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.6);
+        }
+
+        .contact-section h2 {
+            font-size: 2.2em;
+            border-bottom: none;
+            margin-bottom: 25px;
+        }
+
+        .telegram-btn {
+            background: var(--telegram-color);
+            color: white;
+            padding: 18px 40px; /* Bigger button */
+            font-size: 1.8em; /* Bigger text */
+            text-decoration: none;
+            border-radius: 50px; /* Pill shape */
+            display: inline-flex; /* For icon alignment */
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 0 0 25px rgba(0, 136, 204, 0.7);
+            transition: all 0.4s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .telegram-btn::before { /* Pulse effect */
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0;
+            animation: telegramPulse 2s infinite ease-out;
+            z-index: 1;
+        }
+
+        .telegram-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 35px rgba(0, 136, 204, 0.9);
+            background: #006bb3; /* Darker on hover */
+        }
+
+        @keyframes telegramPulse {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translate(-50%, -50%) scale(4); opacity: 0; }
+        }
+
+        .telegram-icon {
+            margin-right: 15px; /* Spacing for the icon */
+            font-size: 1.5em; /* Icon size */
+        }
+
+        .payment-info {
+            margin-top: 30px;
+            font-size: 1.1em;
+            color: #b3b3e6;
+        }
+        .payment-info b { color: var(--highlight-color); }
+
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            text-align: center;
+            color: #777;
+            font-size: 0.8em;
+            border-top: 1px solid #30363d;
+            width: 100%;
+            background: #161b22;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            .subtitle { font-size: 1.2em; }
+            .card { flex: 1 1 100%; } /* One card per row on smaller screens */
+            .telegram-btn { padding: 15px 30px; font-size: 1.5em; }
+            header { padding: 40px 15px; }
+            .container { padding: 15px; }
+            .contact-section { padding: 30px; }
+        }
     </style>
 </head>
 <body>
     <header>
         <h1>Tim Gulamov</h1>
-        <p>Digital Specialist | Content Creator | Virtual Assistant</p>
-        <div class="skills">
-            <span>Graphic Design</span> <span>Photo Editing</span> <span>Data Entry</span> <span>Crypto Savvy</span>
+        <p class="subtitle">Elite Digital Solutions | Crypto-Ready Freelancer</p>
+        <div class="skills-header">My Expertise:</div>
+        <div class="skills-grid">
+            <span class="skill-tag">Graphic Design</span>
+            <span class="skill-tag">Photo Editing</span>
+            <span class="skill-tag">Data Management</span>
+            <span class="skill-tag">Content Creation</span>
+            <span class="skill-tag">Virtual Assistant</span>
+            <span class="skill-tag">Community Moderation</span>
+            <span class="skill-tag">Russian Language</span>
         </div>
     </header>
+
     <div class="container">
         <div class="card">
             <h2>About Me</h2>
-            <p>I am a versatile freelancer focused on delivering high-quality results. I have experience in image processing, content management, and online research. Ready for challenges and fast-paced tasks.</p>
+            <p>I am a highly adaptable and results-driven digital specialist, passionate about delivering precision and efficiency. With a keen eye for detail and a commitment to meeting deadlines, I transform complex tasks into streamlined solutions. My proactive approach ensures seamless project execution and client satisfaction. Ready to integrate with innovative Web3 teams.</p>
         </div>
         <div class="card">
-            <h2>Services</h2>
+            <h2>Specialized Services</h2>
             <ul>
-                <li><b>Advanced Photo Editing:</b> Retouching, background removal, and layout adjustments.</li>
-                <li><b>Virtual Support:</b> Managing data, organizing documents, and web research.</li>
-                <li><b>Community Moderation:</b> Support for TG/Discord channels.</li>
+                <li><b>Advanced Visual Refinement:</b> Expert photo editing, precise background manipulation, color grading, and comprehensive document adjustments.</li>
+                <li><b>Data Orchestration:</b> Flawless data entry, meticulous online research, efficient document organization, and proactive administrative support.</li>
+                <li><b>Content Alchemy:</b> Crafting compelling narratives for social media, engaging blog posts, and impactful marketing collateral.</li>
+                <li><b>Community Command:</b> Dynamic moderation and management for Discord & Telegram channels, fostering vibrant and secure digital spaces.</li>
             </ul>
         </div>
-        <div class="card" style="text-align: center;">
-            <h2>Contact & Payment</h2>
-            <p>Accepting payments in: <b>USDT, BTC, ETH, SOL</b></p>
-            <a href="https://t.me/@Neural_Bio_X" class="btn">Message me on Telegram</a>
-        </div>
     </div>
+
+    <div class="contact-section">
+        <h2>Ready to Launch Your Project?</h2>
+        <a href="https://t.me/Neural_Bio_X" target="_blank" class="telegram-btn">
+            <span class="telegram-icon">🚀</span> Connect on Telegram
+        </a>
+        <p class="payment-info">Accepting payments in: <b>USDT, BTC, ETH, SOL, BNB</b></p>
+    </div>
+
+    <footer>
+        &copy; 2026 Tim Gulamov. All rights reserved.
+    </footer>
 </body>
 </html>
