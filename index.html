@@ -6,6 +6,15 @@
     <title>Tim Gulamov | Elite Tech & Design</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
+        /* КРАСИВЫЙ КУРСОР */
+        * {
+            cursor: url('https://cur.cursors-4u.net/others/oth-9/oth807.cur'), auto !important;
+        }
+
+        /* Дополнительный эффект для кнопок и ссылок */
+        a, button {
+            cursor: url('https://cur.cursors-4u.net/others/oth-9/oth811.cur'), pointer !important;
+        }
         :root {
             --bg: #050505;
             --accent: #00f2ff;
@@ -30,6 +39,37 @@
             z-index: -2;
         }
 
+        /* КРАСИВАЯ КНОПКА ПЕРЕКЛЮЧЕНИЯ */
+        .lang-switch {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .lang-btn {
+            background: rgba(0, 242, 255, 0.1);
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 12px 25px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            letter-spacing: 2px;
+            transition: 0.4s all;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+            text-transform: uppercase;
+        }
+
+        .lang-btn:hover {
+            background: var(--accent);
+            color: #000;
+            box-shadow: 0 0 30px var(--accent);
+            transform: scale(1.1);
+        }
+
         header {
             min-height: 100vh;
             display: flex;
@@ -40,57 +80,34 @@
             padding: 20px;
         }
 
-        /* Стиль для твоего Логотипа */
         .main-logo {
-            width: 180px; /* Размер лого */
+            width: 200px;
             height: auto;
-            margin-bottom: 20px;
-            filter: drop-shadow(0 0 15px var(--accent));
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 20px var(--accent));
             animation: float 4s ease-in-out infinite;
         }
 
         @keyframes float {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+            50% { transform: translateY(-15px); }
         }
 
         h1 {
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2rem, 7vw, 4.5rem);
+            font-size: clamp(2.5rem, 8vw, 5rem);
             margin: 0;
             background: linear-gradient(90deg, var(--accent), var(--accent-2));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-transform: uppercase;
             letter-spacing: 5px;
         }
 
-        .lang-switch {
-            position: fixed;
-            top: 25px;
-            right: 25px;
-            z-index: 100;
-        }
-
-        .lang-btn {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid var(--accent);
-            color: var(--accent);
-            padding: 10px 20px;
-            cursor: pointer;
-            font-family: 'Orbitron', sans-serif;
-            transition: 0.4s;
-            border-radius: 30px;
-            backdrop-filter: blur(10px);
-        }
-
-        .lang-btn:hover { background: var(--accent); color: #000; box-shadow: 0 0 20px var(--accent); }
-
-        .container { max-width: 1100px; margin: auto; padding: 100px 20px; }
+        .container { max-width: 1200px; margin: auto; padding: 100px 20px; }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
         }
 
@@ -98,7 +115,7 @@
             background: var(--card-bg);
             border: 1px solid rgba(255,255,255,0.08);
             padding: 40px;
-            border-radius: 25px;
+            border-radius: 30px;
             backdrop-filter: blur(15px);
             transition: 0.5s;
         }
@@ -106,23 +123,21 @@
         .card:hover {
             transform: translateY(-15px);
             border-color: var(--accent);
-            box-shadow: 0 10px 40px rgba(0,242,255,0.15);
+            box-shadow: 0 10px 40px rgba(0,242,255,0.2);
         }
 
-        .card h3 { font-family: 'Orbitron', sans-serif; color: var(--accent); margin-top: 0; font-size: 1.4rem; }
+        .card h3 { font-family: 'Orbitron', sans-serif; color: var(--accent); margin-bottom: 20px; }
 
         .tg-section {
             text-align: center;
-            padding: 120px 20px;
-            background: radial-gradient(circle, rgba(112,0,255,0.1) 0%, transparent 70%);
+            padding: 150px 20px;
         }
 
-        /* Новая Офигенная Кнопка Telegram */
         .tg-btn {
             display: inline-flex;
             align-items: center;
-            padding: 22px 60px;
-            font-size: 1.4rem;
+            padding: 25px 70px;
+            font-size: 1.6rem;
             font-family: 'Orbitron', sans-serif;
             text-decoration: none;
             color: white;
@@ -130,102 +145,110 @@
             border-radius: 100px;
             font-weight: 700;
             transition: 0.5s;
-            position: relative;
-            overflow: hidden;
-            border: none;
+            box-shadow: 0 0 40px rgba(0, 136, 204, 0.5);
         }
-
-        .tg-btn::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%; width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-            transition: 0.5s;
-        }
-
-        .tg-btn:hover::before { left: 100%; }
 
         .tg-btn:hover {
-            transform: scale(1.05) translateY(-5px);
-            box-shadow: 0 15px 50px rgba(0,194,255,0.6);
+            transform: scale(1.05);
+            box-shadow: 0 0 60px var(--accent);
         }
 
         .hidden { display: none; }
 
-        footer { text-align: center; padding: 40px; opacity: 0.4; font-size: 0.9rem; }
+        footer { text-align: center; padding: 50px; opacity: 0.3; font-size: 0.8rem; letter-spacing: 2px; }
     </style>
 </head>
 <body>
     <div class="bg-glow"></div>
 
     <div class="lang-switch">
-        <button class="lang-btn" onclick="toggleLang()">RU / EN</button>
+        <button class="lang-btn" onclick="toggleLang()" id="Lbtn">EN</button>
     </div>
 
     <header>
         <img src="logo.png" alt="Tim Gulamov Logo" class="main-logo">
-        <h1 id="main-title">TIM GULAMOV</h1>
-        <p id="main-subtitle" style="font-size: 1rem; letter-spacing: 8px; margin-top: 15px; opacity: 0.7;">NEXT-GEN DIGITAL SOLUTIONS</p>
+        <h1>TIM GULAMOV</h1>
+        <p id="main-subtitle" class="lang-ru" style="letter-spacing: 5px; margin-top: 20px;">ЦИФРОВЫЕ РЕШЕНИЯ БУДУЩЕГО</p>
+        <p id="main-subtitle-en" class="lang-en hidden" style="letter-spacing: 5px; margin-top: 20px;">NEXT-GEN DIGITAL SOLUTIONS</p>
     </header>
 
     <div class="container">
         <div class="grid">
             <div class="card">
-                <h3 class="lang-ru">Apps / Приложения</h3>
-                <h3 class="lang-en hidden">Mobile App Development</h3>
-                <p class="lang-ru">Разработка современных приложений для iOS и Android. Весь цикл: от дизайна до стора.</p>
-                <p class="lang-en hidden">Development of modern apps for iOS and Android. Full cycle: from design to store.</p>
+                <div class="lang-ru">
+                    <h3>ПРИЛОЖЕНИЯ</h3>
+                    <p>Создание мощных мобильных приложений для iOS и Android. Современный стек технологий и высокая производительность.</p>
+                </div>
+                <div class="lang-en hidden">
+                    <h3>MOBILE APPS</h3>
+                    <p>Development of powerful mobile applications for iOS and Android. Modern tech stack and high performance.</p>
+                </div>
             </div>
 
             <div class="card">
-                <h3 class="lang-ru">Software / Софт</h3>
-                <h3 class="lang-en hidden">Desktop Software</h3>
-                <p class="lang-ru">Создание профессионального программного обеспечения для Windows и macOS.</p>
-                <p class="lang-en hidden">Creating professional software for Windows and macOS environments.</p>
+                <div class="lang-ru">
+                    <h3>СОФТ ДЛЯ ПК</h3>
+                    <p>Разработка сложного программного обеспечения для Windows и macOS. Автоматизация и кастомные решения.</p>
+                </div>
+                <div class="lang-en hidden">
+                    <h3>PC SOFTWARE</h3>
+                    <p>Development of complex software for Windows and macOS. Business automation and custom solutions.</p>
+                </div>
             </div>
 
             <div class="card">
-                <h3 class="lang-ru">Web3 & Crypto</h3>
-                <h3 class="lang-en hidden">Web3 & Crypto</h3>
-                <p class="lang-ru">Интеграция блокчейн-решений, смарт-контракты и работа с крипто-экосистемами.</p>
-                <p class="lang-en hidden">Blockchain solutions integration, smart contracts, and crypto ecosystem development.</p>
+                <div class="lang-ru">
+                    <h3>WEB3 / КРИПТО</h3>
+                    <p>Интеграция смарт-контрактов, разработка на блокчейне и крипто-платежные системы.</p>
+                </div>
+                <div class="lang-en hidden">
+                    <h3>WEB3 / CRYPTO</h3>
+                    <p>Smart contract integration, blockchain development, and crypto payment systems.</p>
+                </div>
             </div>
 
             <div class="card">
-                <h3 class="lang-ru">Design / Дизайн</h3>
-                <h3 class="lang-en hidden">Visual & UI Design</h3>
-                <p class="lang-ru">Графический дизайн любого уровня сложности, обработка изображений и UI/UX.</p>
-                <p class="lang-en hidden">High-end graphic design, image processing, and UI/UX solutions.</p>
+                <div class="lang-ru">
+                    <h3>ДИЗАЙН</h3>
+                    <p>Элитный графический дизайн, UI/UX интерфейсы и глубокая обработка медиа-контента.</p>
+                </div>
+                <div class="lang-en hidden">
+                    <h3>ELITE DESIGN</h3>
+                    <p>Premium graphic design, UI/UX interfaces, and high-end media content processing.</p>
+                </div>
             </div>
         </div>
     </div>
 
     <div class="tg-section">
-        <h2 class="lang-ru" style="font-family:'Orbitron'; margin-bottom:40px;">ГОТОВ К ЗАПУСКУ?</h2>
-        <h2 class="lang-en hidden" style="font-family:'Orbitron'; margin-bottom:40px;">READY TO WORK?</h2>
+        <h2 class="lang-ru" style="font-family:'Orbitron'; margin-bottom:50px;">НУЖЕН МАСТЕР?</h2>
+        <h2 class="lang-en hidden" style="font-family:'Orbitron'; margin-bottom:50px;">NEED A MASTER?</h2>
+        
         <a href="https://t.me/Neural_Bio_X" class="tg-btn">
-            <span class="lang-ru">TELEGRAM MASTER</span>
-            <span class="lang-en hidden">TELEGRAM CONTACT</span>
+            <span class="lang-ru">СВЯЗАТЬСЯ</span>
+            <span class="lang-en hidden">GET IN TOUCH</span>
         </a>
-        <p style="margin-top:40px; opacity:0.5; letter-spacing: 2px;">USDT | BTC | ETH | SOL</p>
+        
+        <p style="margin-top:50px; opacity:0.5; letter-spacing: 3px;">USDT • BTC • ETH • SOL</p>
     </div>
 
     <footer>
-        &copy; 2026 TIM GULAMOV | PROFESSIONAL PORTFOLIO
+        &copy; 2026 TIM GULAMOV | TOP TIER FREELANCE
     </footer>
 
     <script>
         function toggleLang() {
             const ruElements = document.querySelectorAll('.lang-ru');
             const enElements = document.querySelectorAll('.lang-en');
+            const btn = document.getElementById('Lbtn');
+
             ruElements.forEach(el => el.classList.toggle('hidden'));
             enElements.forEach(el => el.classList.toggle('hidden'));
-            
-            const sub = document.getElementById('main-subtitle');
+
             if (ruElements[0].classList.contains('hidden')) {
-                sub.innerText = "ЦИФРОВЫЕ РЕШЕНИЯ НОВОГО ПОКОЛЕНИЯ";
+                btn.innerText = 'RU';
             } else {
-                sub.innerText = "NEXT-GEN DIGITAL SOLUTIONS";
+                btn.innerText = 'EN';
             }
         }
     </script>
