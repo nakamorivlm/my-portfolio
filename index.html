@@ -9,11 +9,13 @@
         :root {
             --glass: rgba(255, 255, 255, 0.05);
             --glass-border: rgba(255, 255, 255, 0.15);
-            --accent: #00f2ff; /* Основной неоновый цвет */
+            --accent: #00f2ff;
             --text: #ffffff;
             --bg: #030305;
-            --glow-strength: 0 0 25px rgba(0, 242, 255, 0.6);
+            --glow: 0 0 25px rgba(0, 242, 255, 0.6);
         }
+
+        * { cursor: none !important; }
 
         body {
             font-family: 'Inter', sans-serif;
@@ -23,322 +25,182 @@
                 radial-gradient(at 100% 100%, rgba(112, 0, 255, 0.1) 0, transparent 50%);
             color: var(--text);
             margin: 0;
-            line-height: 1.6;
             overflow-x: hidden;
-            cursor: none !important; /* Прячем стандартный курсор */
         }
 
-        /* СОЛИДНЫЙ КАСТОМНЫЙ КУРСОР */
-        #custom-cursor {
-            width: 10px;
-            height: 10px;
-            background: var(--accent);
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            transition: transform 0.1s ease-out;
-            box-shadow: var(--glow-strength);
+        /* КУРСОР-ПРИЦЕЛ */
+        #cursor-dot {
+            width: 8px; height: 8px; background: var(--accent);
+            border-radius: 50%; position: fixed; pointer-events: none;
+            z-index: 10000; box-shadow: var(--glow); transition: transform 0.1s;
         }
-
         #cursor-outline {
-            width: 30px;
-            height: 30px;
-            border: 2px solid rgba(0, 242, 255, 0.5);
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 9998;
-            transition: transform 0.15s ease-out, border-color 0.3s ease-out;
+            width: 30px; height: 30px; border: 2px solid rgba(0, 242, 255, 0.4);
+            border-radius: 50%; position: fixed; pointer-events: none;
+            z-index: 9999; transition: transform 0.2s ease-out;
         }
 
-        /* Эффект увеличения курсора на интерактивных элементах */
-        .cursor-hover-active #custom-cursor {
-            transform: scale(2.5);
-            background: white !important; /* Белая точка на интерактивных элементах */
-            mix-blend-mode: difference; /* Смешивание для контраста */
-            box-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
-        }
-        .cursor-hover-active #cursor-outline {
-            transform: scale(1.5);
-            border-color: white !important;
-        }
-
-        /* КНОПКА ЯЗЫКА */
-        .lang-switch {
-            position: fixed;
-            top: 30px;
-            right: 30px;
-            z-index: 1000;
-        }
+        .lang-switch { position: fixed; top: 30px; right: 30px; z-index: 1000; }
         .lang-btn {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            color: white;
-            padding: 10px 25px;
-            border-radius: 20px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.8rem;
-            letter-spacing: 2px;
-            transition: 0.3s;
-            position: relative; /* Для эффекта свечения */
-            overflow: hidden;
+            background: var(--glass); border: 1px solid var(--glass-border);
+            backdrop-filter: blur(15px); color: white; padding: 10px 25px;
+            border-radius: 20px; font-family: 'Orbitron'; cursor: none; transition: 0.3s;
         }
-        .lang-btn:hover {
-            box-shadow: var(--glow-strength);
-            border-color: var(--accent);
-        }
-        /* Эффект свечения при наведении на все интерактивные */
-        .hover-glow:hover {
-            box-shadow: var(--glow-strength);
-            border-color: var(--accent);
-        }
+        .lang-btn:hover { box-shadow: var(--glow); border-color: var(--accent); }
 
-        header {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-        }
+        header { height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        h1 { font-family: 'Orbitron'; font-size: clamp(2.5rem, 8vw, 5rem); letter-spacing: 10px; transition: 0.3s; }
+        h1:hover { text-shadow: 0 0 30px var(--accent); }
+        .subtitle { letter-spacing: 5px; opacity: 0.6; text-transform: uppercase; margin-top: 10px; }
 
-        h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2.5rem, 8vw, 5rem);
-            margin: 0;
-            letter-spacing: 10px;
-            text-transform: uppercase;
-            font-weight: 700;
-            transition: text-shadow 0.3s ease; /* Для эффекта свечения */
-        }
-        h1:hover {
-            text-shadow: 0 0 35px var(--accent);
-        }
+        .container { max-width: 1100px; margin: auto; padding: 0 20px 100px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
 
-        .subtitle {
-            font-size: 1rem;
-            letter-spacing: 5px;
-            opacity: 0.6;
-            margin-top: 15px;
-            text-transform: uppercase;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: auto;
-            padding: 0 20px 100px;
-        }
-
-        /* СТЕКЛЯННЫЕ КАРТОЧКИ */
         .card {
-            background: var(--glass);
+            background: var(--glass); border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px); border-radius: 30px; padding: 40px;
+            transition: 0.4s; position: relative; overflow: hidden;
+        }
+        .card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: var(--glow); }
+
+        h2, h3 { font-family: 'Orbitron'; color: var(--accent); margin-top: 0; }
+
+        /* ИГРОВАЯ ЗОНА */
+        #pongGame { 
+            background: rgba(0,0,0,0.3); border-radius: 15px; 
+            width: 100%; max-width: 600px; height: 250px; display: block; margin: 20px auto;
             border: 1px solid var(--glass-border);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 30px;
-            padding: 40px;
-            margin-bottom: 30px;
-            transition: 0.4s ease-out, box-shadow 0.3s ease;
-        }
-        .card:hover {
-            border-color: rgba(0, 242, 255, 0.5);
-            transform: translateY(-5px);
-            box-shadow: var(--glow-strength); /* Загорание карточки */
         }
 
-        h2, h3 {
-            font-family: 'Orbitron', sans-serif;
-            color: var(--accent);
-            margin-top: 0;
-            letter-spacing: 2px;
-            transition: text-shadow 0.3s ease;
-        }
-        .card:hover h2, .card:hover h3 {
-             text-shadow: 0 0 15px rgba(0, 242, 255, 0.8);
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 25px;
-        }
-
-        /* СЕКЦИЯ TELEGRAM */
-        .tg-section {
-            text-align: center;
-            padding: 100px 20px;
-        }
+        .tg-section { text-align: center; padding: 80px 20px; }
         .tg-btn {
-            display: inline-block;
-            background: white;
-            color: black;
-            padding: 20px 60px;
-            border-radius: 40px;
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 700;
-            text-decoration: none;
-            font-size: 1.2rem;
-            transition: 0.4s;
-            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
+            display: inline-block; background: white; color: black; padding: 20px 60px;
+            border-radius: 40px; font-family: 'Orbitron'; font-weight: 700;
+            text-decoration: none; transition: 0.4s;
         }
-        .tg-btn:hover {
-            transform: scale(1.05);
-            box-shadow: var(--glow-strength); /* Загорание кнопки Telegram */
-            background: var(--accent); /* Изменение цвета при наведении */
-            color: white;
-            text-shadow: 0 0 10px white;
-        }
-        .tg-btn::before { /* Эффект "пульсации" для кнопки */
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 10px;
-            height: 10px;
-            background: rgba(255, 255, 255, 0.5);
-            border-radius: 50%;
-            transform: translate(-50%, -50%) scale(0);
-            opacity: 0;
-            animation: tgPulse 2s infinite ease-out;
-            z-index: -1;
-        }
-
-        @keyframes tgPulse {
-            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
-            50% { opacity: 0.6; }
-            100% { transform: translate(-50%, -50%) scale(4); opacity: 0; }
-        }
+        .tg-btn:hover { transform: scale(1.05); box-shadow: var(--glow); background: var(--accent); color: white; }
 
         .hidden { display: none; }
-
-        footer {
-            text-align: center;
-            padding: 50px;
-            opacity: 0.3;
-            font-size: 0.8rem;
-            letter-spacing: 3px;
-        }
-
-        b { color: var(--accent); }
+        footer { text-align: center; padding: 40px; opacity: 0.3; font-size: 0.7rem; letter-spacing: 2px; }
     </style>
 </head>
 <body>
 
-    <div id="custom-cursor"></div>
+    <div id="cursor-dot"></div>
     <div id="cursor-outline"></div>
 
     <div class="lang-switch">
-        <button class="lang-btn hover-glow" onclick="toggleLang()" id="Lbtn">EN</button>
+        <button class="lang-btn" onclick="toggleLang()" id="Lbtn">EN</button>
     </div>
 
     <header>
         <h1>TIM GULAMOV</h1>
-        <p id="sub-ru" class="subtitle lang-ru">ЦИФРОВЫЕ РЕШЕНИЯ БУДУЩЕГО</p>
-        <p id="sub-en" class="subtitle lang-en hidden">NEXT-GEN DIGITAL SOLUTIONS</p>
+        <p class="subtitle lang-ru">ЦИФРОВЫЕ РЕШЕНИЯ БУДУЩЕГО</p>
+        <p class="subtitle lang-en hidden">NEXT-GEN DIGITAL SOLUTIONS</p>
     </header>
 
     <div class="container">
-        
-        <div class="card">
+        <div class="card" style="margin-bottom: 25px;">
             <div class="lang-ru">
                 <h2>ОБО МНЕ</h2>
-                <p>Движимый стремлением к цифровому совершенству, я превращаю сложные идеи в безупречные решения. Как многопрофильный специалист, я создаю высокотехнологичное программное обеспечение, архитектуру мобильных приложений и элитный визуальный дизайн. В мире Web3 и ИИ я ставлю на точность и абсолютную надежность.</p>
+                <p>Цифровой архитектор. Я превращаю сложные идеи в безупречные решения: от высокотехнологичного ПО до элитного UI/UX дизайна. В мире Web3 я ставлю на точность и надежность.</p>
             </div>
             <div class="lang-en hidden">
                 <h2>ABOUT ME</h2>
-                <p>Driven by a passion for digital perfection, I bridge the gap between complex ideas and seamless execution. As a multi-disciplinary specialist, I excel in high-end software development, mobile application architecture, and elite visual design. In the world of Web3 and AI, I stand for precision and absolute reliability.</p>
+                <p>Digital Architect. I transform complex ideas into seamless solutions: from high-end software to elite UI/UX design. In Web3, I focus on precision and reliability.</p>
             </div>
         </div>
 
         <div class="grid">
             <div class="card">
                 <div class="lang-ru">
-                    <h3>ОПЫТ РАБОТЫ</h3>
-                    <p><b>Lead Digital Specialist</b> (2022 - н.в.)<br>Реализовал более 50 крупных проектов: от разработки софта для бизнеса до сложных крипто-интеграций и элитного дизайна.</p>
+                    <h3>ОПЫТ</h3>
+                    <p><b>Lead Specialist</b> (2022-н.в.)<br>50+ проектов: софт, крипто-интеграции и премиум дизайн.</p>
                 </div>
                 <div class="lang-en hidden">
                     <h3>EXPERIENCE</h3>
-                    <p><b>Lead Digital Specialist</b> (2022 - Present)<br>Delivered 50+ major projects: from business software development to complex crypto integrations and elite design.</p>
+                    <p><b>Lead Specialist</b> (2022-Pres.)<br>50+ projects: software, crypto-integrations & premium design.</p>
                 </div>
             </div>
 
             <div class="card">
                 <div class="lang-ru">
-                    <h3>ОБРАЗОВАНИЕ</h3>
-                    <p>Специализированная подготовка по архитектуре ПО и UI/UX. Постоянное повышение квалификации в Web3 технологиях.</p>
+                    <h3>СТЕК</h3>
+                    <p>• iOS/Android Apps<br>• Windows/macOS Soft<br>• Smart Contracts<br>• UI/UX Elite</p>
                 </div>
                 <div class="lang-en hidden">
-                    <h3>EDUCATION</h3>
-                    <p>Specialized training in Software Architecture and UI/UX. Continuous advanced training in Web3 technologies.</p>
+                    <h3>STACK</h3>
+                    <p>• iOS/Android Apps<br>• Windows/macOS Soft<br>• Smart Contracts<br>• UI/UX Elite</p>
                 </div>
             </div>
         </div>
 
-        <div class="card" style="margin-top: 30px;">
-            <div class="lang-ru">
-                <h3>ТЕХНОЛОГИЧЕСКИЙ СТЕК</h3>
-                <p>• iOS / Android Apps • Windows / macOS Software • Smart Contracts • Web3 Integration • Premium UI/UX</p>
-            </div>
-            <div class="lang-en hidden">
-                <h3>TECH STACK</h3>
-                <p>• iOS / Android Apps • Windows / macOS Software • Smart Contracts • Web3 Integration • Premium UI/UX</p>
-            </div>
+        <div class="card" style="margin-top: 25px; text-align: center;">
+            <div class="lang-ru"><h3>ЗОНА ОТДЫХА</h3><p>Управляй платформой мышкой!</p></div>
+            <div class="lang-en hidden"><h3>RELAX ZONE</h3><p>Use your mouse to move the paddle!</p></div>
+            <canvas id="pongGame"></canvas>
+            <div id="score" style="font-family:'Orbitron'; color:var(--accent);">Score: 0</div>
         </div>
-
     </div>
 
     <div class="tg-section">
-        <h2 class="lang-ru">ГОТОВ К ЗАПУСКУ?</h2>
-        <h2 class="lang-en hidden">READY TO START?</h2>
-        <a href="https://t.me/Neural_Bio_X" class="tg-btn hover-glow">
-            <span class="lang-ru">TELEGRAM</span>
-            <span class="lang-en hidden">CONTACT ME</span>
-        </a>
-        <p style="margin-top: 30px; opacity: 0.5;">USDT • BTC • ETH • SOL</p>
+        <a href="https://t.me/Neural_Bio_X" class="tg-btn">TELEGRAM</a>
     </div>
 
-    <footer>
-        &copy; 2026 TIM GULAMOV | PROFESSIONAL ARCHITECT
-    </footer>
+    <footer>&copy; 2026 TIM GULAMOV | TOP-TIER ARCHITECT</footer>
 
     <script>
-        const cursor = document.getElementById('custom-cursor');
+        // ЛОГИКА КУРСОРA
+        const dot = document.getElementById('cursor-dot');
         const outline = document.getElementById('cursor-outline');
-        const interactiveElements = document.querySelectorAll('a, button, .card, h1, h2, h3');
-
         window.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
-            
-            outline.style.left = (e.clientX - 10) + 'px'; // Центрируем вокруг курсора
-            outline.style.top = (e.clientY - 10) + 'px';
+            dot.style.left = e.clientX + 'px'; dot.style.top = e.clientY + 'px';
+            outline.style.left = (e.clientX - 11) + 'px'; outline.style.top = (e.clientY - 11) + 'px';
         });
 
-        interactiveElements.forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                document.body.classList.add('cursor-hover-active');
-            });
-            el.addEventListener('mouseleave', () => {
-                document.body.classList.remove('cursor-hover-active');
-            });
-        });
-
+        // ПЕРЕКЛЮЧЕНИЕ ЯЗЫКА
         function toggleLang() {
             const ru = document.querySelectorAll('.lang-ru');
             const en = document.querySelectorAll('.lang-en');
             const btn = document.getElementById('Lbtn');
-
             ru.forEach(el => el.classList.toggle('hidden'));
             en.forEach(el => el.classList.toggle('hidden'));
-
             btn.innerText = ru[0].classList.contains('hidden') ? 'RU' : 'EN';
         }
+
+        // МИНИ-ИГРА PONG
+        const canvas = document.getElementById('pongGame');
+        const ctx = canvas.getContext('2d');
+        let score = 0, ballX = 100, ballY = 100, dx = 3, dy = 3;
+        let paddleX = 150, paddleW = 80;
+
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            paddleX = e.clientX - rect.left - paddleW / 2;
+        });
+
+        function gameLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            // Мяч
+            ctx.beginPath(); ctx.arc(ballX, ballY, 6, 0, Math.PI*2); ctx.fillStyle = "#00f2ff"; ctx.fill(); ctx.closePath();
+            // Платформа
+            ctx.fillStyle = "white"; ctx.fillRect(paddleX, canvas.height-15, paddleW, 8);
+            
+            if(ballX + dx > canvas.width || ballX + dx < 0) dx = -dx;
+            if(ballY + dy < 0) dy = -dy;
+            if(ballY + dy > canvas.height - 20) {
+                if(ballX > paddleX && ballX < paddleX + paddleW) {
+                    dy = -dy; score++; document.getElementById('score').innerText = "Score: " + score;
+                    dx *= 1.1; dy *= 1.1;
+                } else if(ballY > canvas.height) {
+                    ballX = 100; ballY = 100; dx = 3; dy = 3; score = 0;
+                    document.getElementById('score').innerText = "Score: 0";
+                }
+            }
+            ballX += dx; ballY += dy;
+            requestAnimationFrame(gameLoop);
+        }
+        gameLoop();
     </script>
 </body>
 </html>
